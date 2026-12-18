@@ -1,5 +1,5 @@
 --[[
-    TryxzLib v7.3 — Apex Cyber-HUD Edition (100% English) by gthsc51
+    TryxzLib v7.5 — APEX ULTIMATE EDITION (100% English) by gthsc51
     Full v7.1 Restored Base + Complete Settings Gear (⚙) Overhaul:
     - Anti-Ban Guard (Auto-Disconnect on Creator / Group Dev / Admin / Staff join)
     - Large Text / Vision Assist Mode (Normal 100% / Large 120% / XL 140%)
@@ -825,16 +825,27 @@ local function AttachHoloGrid(parentFrame, customLineColor)
     holo.Parent = parentFrame
     table.insert(EffectContainers, holo)
 
-    for i = 1, 8 do
-        local line = Instance.new("Frame")
-        line.Size = UDim2.new(1, 0, 0, 1)
-        line.Position = UDim2.new(0, 0, i / 9, 0)
-        line.BackgroundColor3 = customLineColor or Theme.Accent
-        line.BackgroundTransparency = 0.94
-        line.BorderSizePixel = 0
-        line.ZIndex = holo.ZIndex
-        line.Parent = holo
-        if not customLineColor then BindAccent(line, "BackgroundColor3") end
+    for i = 1, 10 do
+        local hLine = Instance.new("Frame")
+        hLine.Size = UDim2.new(1, 0, 0, 1)
+        hLine.Position = UDim2.new(0, 0, i / 11, 0)
+        hLine.BackgroundColor3 = customLineColor or Theme.Accent
+        hLine.BackgroundTransparency = 0.92
+        hLine.BorderSizePixel = 0
+        hLine.ZIndex = holo.ZIndex
+        hLine.Parent = holo
+        if not customLineColor then BindAccent(hLine, "BackgroundColor3") end
+    end
+    for i = 1, 10 do
+        local vLine = Instance.new("Frame")
+        vLine.Size = UDim2.new(0, 1, 1, 0)
+        vLine.Position = UDim2.new(i / 11, 0, 0, 0)
+        vLine.BackgroundColor3 = customLineColor or Theme.AccentSecondary or Theme.Accent
+        vLine.BackgroundTransparency = 0.94
+        vLine.BorderSizePixel = 0
+        vLine.ZIndex = holo.ZIndex
+        vLine.Parent = holo
+        if not customLineColor then BindTheme(vLine, "BackgroundColor3", "AccentSecondary") end
     end
 
     local laser = Instance.new("Frame")
@@ -1629,12 +1640,12 @@ local function RunMandatoryGoldStartupIntro(onFinished)
             elseif not avatarReady and elapsed < 5.0 then
                 stageText = "Preloading Avatars & UI Icons..."
             elseif displayPct < 0.98 then
-                stageText = "Optimizing Apex Neon HUD v7.2..."
+                stageText = "Booting Apex Ultimate v7.5..."
             else
                 stageText = "100% Ready!"
             end
 
-            InfoStatusLbl.Text = string.format("Apex Luau UI Engine v7.2  •  Ping: %d ms  •  Sync: %s", currentPing, allAssetsReady and "100%" or "Active")
+            InfoStatusLbl.Text = string.format("Apex Ultimate Engine v7.5  •  Ping: %d ms  •  Sync: %s", currentPing, allAssetsReady and "100%" or "Active")
             PctLbl.Text = string.format("%d%%  •  %s", math.floor(displayPct * 100), stageText)
             Tween(ProgFill, TweenInfo.new(0.08), {Size = UDim2.new(displayPct, 0, 1, 0)})
 
@@ -1788,7 +1799,26 @@ function TryxzLib:Banner(bCfg)
     Bar.ClipsDescendants = true
     Bar.ZIndex = 55
     Bar.Parent = ScreenGui
-    Instance.new("UICorner", Bar).CornerRadius = UDim.new(1, 0)
+    Instance.new("UICorner", Bar).CornerRadius = UDim.new(0, 10)
+
+    local BarLeftGlow = Instance.new("Frame")
+    BarLeftGlow.Size = UDim2.new(0, 3, 1, -10)
+    BarLeftGlow.Position = UDim2.new(0, 0, 0, 5)
+    BarLeftGlow.BackgroundColor3 = Theme.Accent
+    BarLeftGlow.BorderSizePixel = 0
+    BarLeftGlow.ZIndex = 57
+    BarLeftGlow.Parent = Bar
+    Instance.new("UICorner", BarLeftGlow).CornerRadius = UDim.new(1, 0)
+    BindAccent(BarLeftGlow, "BackgroundColor3")
+
+    local BarRightGlow = Instance.new("Frame")
+    BarRightGlow.Size = UDim2.new(0, 3, 1, -10)
+    BarRightGlow.Position = UDim2.new(1, -3, 0, 5)
+    BarRightGlow.BackgroundColor3 = Theme.AccentSecondary or Theme.Accent
+    BarRightGlow.BorderSizePixel = 0
+    BarRightGlow.ZIndex = 57
+    BarRightGlow.Parent = Bar
+    Instance.new("UICorner", BarRightGlow).CornerRadius = UDim.new(1, 0)
 
     local BStroke = Instance.new("UIStroke", Bar)
     BStroke.Color = Color3.new(1, 1, 1)
@@ -1931,7 +1961,16 @@ function TryxzLib:Notify(config)
     NotifFrame.ClipsDescendants = true
     NotifFrame.ZIndex = 46
     NotifFrame.Parent = Holder
-    Instance.new("UICorner", NotifFrame).CornerRadius = UDim.new(0, 15)
+    Instance.new("UICorner", NotifFrame).CornerRadius = UDim.new(0, 10)
+
+    local NotifStripe = Instance.new("Frame")
+    NotifStripe.Size = UDim2.new(0, 3, 1, -12)
+    NotifStripe.Position = UDim2.new(0, 0, 0, 6)
+    NotifStripe.BackgroundColor3 = typeColor
+    NotifStripe.BorderSizePixel = 0
+    NotifStripe.ZIndex = 49
+    NotifStripe.Parent = NotifFrame
+    Instance.new("UICorner", NotifStripe).CornerRadius = UDim.new(1, 0)
 
     local Stroke = Instance.new("UIStroke", NotifFrame)
     Stroke.Color = typeColor
@@ -2101,7 +2140,17 @@ function TryxzLib:Dialog(config)
     Card.ClipsDescendants = true
     Card.ZIndex = 51
     Card.Parent = Overlay
-    Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 18)
+    Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 12)
+
+    local DlgTopBar = Instance.new("Frame")
+    DlgTopBar.Size = UDim2.new(1, -24, 0, 2)
+    DlgTopBar.Position = UDim2.new(0.5, 0, 0, 0)
+    DlgTopBar.AnchorPoint = Vector2.new(0.5, 0)
+    DlgTopBar.BackgroundColor3 = Color3.new(1, 1, 1)
+    DlgTopBar.BorderSizePixel = 0
+    DlgTopBar.ZIndex = 54
+    DlgTopBar.Parent = Card
+    ApplyAccentGradient(DlgTopBar, 0)
 
     local CStroke = Instance.new("UIStroke", Card)
     CStroke.Color = Color3.new(1, 1, 1)
@@ -3076,7 +3125,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         LockOverlay.Visible = false
         LockOverlay.ZIndex = 25
         LockOverlay.Parent = rootObj
-        Instance.new("UICorner", LockOverlay).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", LockOverlay).CornerRadius = UDim.new(0, 10)
 
         local LockLbl = Instance.new("TextLabel")
         LockLbl.Size = UDim2.new(1, -16, 1, 0)
@@ -3356,7 +3405,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         LblFrame.BackgroundColor3 = Theme.Element
         LblFrame.BackgroundTransparency = 0.18
         LblFrame.Parent = Container
-        Instance.new("UICorner", LblFrame).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", LblFrame).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(lblText, LblFrame, "Label")
         BindTheme(LblFrame, "BackgroundColor3", "Element")
 
@@ -3418,7 +3467,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         ParaFrame.BackgroundColor3 = Theme.Element
         ParaFrame.BackgroundTransparency = 0.16
         ParaFrame.Parent = Container
-        Instance.new("UICorner", ParaFrame).CornerRadius = UDim.new(0, 14)
+        Instance.new("UICorner", ParaFrame).CornerRadius = UDim.new(0, 10)
         RegisterSearchable((pCfg.Title or "") .. " " .. (pCfg.Content or ""), ParaFrame, "Paragraph")
         BindTheme(ParaFrame, "BackgroundColor3", "Element")
 
@@ -3495,7 +3544,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         BarFrame.Size = UDim2.new(1, 0, 0, 48)
         BarFrame.BackgroundColor3 = Theme.Element
         BarFrame.Parent = Container
-        Instance.new("UICorner", BarFrame).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", BarFrame).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(bCfg.Name, BarFrame, "Progress")
         AttachTooltip(BarFrame, bCfg.Tooltip)
         BindTheme(BarFrame, "BackgroundColor3", "Element")
@@ -3573,7 +3622,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.Size = UDim2.new(1, 0, 0, 62)
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         RegisterSearchable((gCfg.Name or "Gauge") .. " " .. (gCfg.Desc or ""), Card, "Card")
         BindTheme(Card, "BackgroundColor3", "Element")
 
@@ -3798,7 +3847,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
             SubBtn.AutoButtonColor = false
             SubBtn.ClipsDescendants = true
             SubBtn.Parent = RowFrame
-            Instance.new("UICorner", SubBtn).CornerRadius = UDim.new(0, 13)
+            Instance.new("UICorner", SubBtn).CornerRadius = UDim.new(0, 10)
             AttachTooltip(SubBtn, bCfg.Tooltip)
 
             if bCfg.Accent then
@@ -3808,7 +3857,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
                 Bg.BorderSizePixel = 0
                 Bg.ZIndex = 2
                 Bg.Parent = SubBtn
-                Instance.new("UICorner", Bg).CornerRadius = UDim.new(0, 13)
+                Instance.new("UICorner", Bg).CornerRadius = UDim.new(0, 10)
                 ApplyAccentGradient(Bg, 0)
             else
                 local RStroke = Instance.new("UIStroke", SubBtn)
@@ -3874,7 +3923,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
             Tile.AutoButtonColor = false
             Tile.ClipsDescendants = true
             Tile.Parent = Holder
-            Instance.new("UICorner", Tile).CornerRadius = UDim.new(0, 12)
+            Instance.new("UICorner", Tile).CornerRadius = UDim.new(0, 10)
             BindTheme(Tile, "BackgroundColor3", "Element")
 
             local TStroke = Instance.new("UIStroke", Tile)
@@ -4275,7 +4324,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Frame.Size = UDim2.new(1, 0, 0, 48)
         Frame.BackgroundColor3 = Theme.Element
         Frame.Parent = Container
-        Instance.new("UICorner", Frame).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Frame).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(rCfg.Name, Frame, "Slider")
         AttachTooltip(Frame, rCfg.Tooltip)
         BindTheme(Frame, "BackgroundColor3", "Element")
@@ -4434,7 +4483,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Frame.Size = UDim2.new(1, 0, 0, 36)
         Frame.BackgroundColor3 = Theme.Element
         Frame.Parent = Container
-        Instance.new("UICorner", Frame).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Frame).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(stCfg.Name or "Stepper", Frame, "Slider")
         BindTheme(Frame, "BackgroundColor3", "Element")
 
@@ -4541,7 +4590,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         InputFrame.BackgroundColor3 = Theme.Element
         InputFrame.ClipsDescendants = true
         InputFrame.Parent = Container
-        Instance.new("UICorner", InputFrame).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", InputFrame).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(iCfg.Name, InputFrame, "Input")
         AttachTooltip(InputFrame, iCfg.Tooltip)
         BindTheme(InputFrame, "BackgroundColor3", "Element")
@@ -4662,7 +4711,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         KeyFrame.BackgroundColor3 = Theme.Element
         KeyFrame.ClipsDescendants = true
         KeyFrame.Parent = Container
-        Instance.new("UICorner", KeyFrame).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", KeyFrame).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(kCfg.Name, KeyFrame, "Keybind")
         AttachTooltip(KeyFrame, kCfg.Tooltip)
         BindTheme(KeyFrame, "BackgroundColor3", "Element")
@@ -4768,7 +4817,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         ColorFrame.BackgroundColor3 = Theme.Element
         ColorFrame.ClipsDescendants = true
         ColorFrame.Parent = Container
-        Instance.new("UICorner", ColorFrame).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", ColorFrame).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(cCfg.Name, ColorFrame, "Color")
         AttachTooltip(ColorFrame, cCfg.Tooltip)
         BindTheme(ColorFrame, "BackgroundColor3", "Element")
@@ -5053,7 +5102,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         DropFrame.BackgroundColor3 = Theme.Element
         DropFrame.ClipsDescendants = true
         DropFrame.Parent = Container
-        Instance.new("UICorner", DropFrame).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", DropFrame).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(dCfg.Name, DropFrame, "Dropdown")
         AttachTooltip(DropFrame, dCfg.Tooltip)
         BindTheme(DropFrame, "BackgroundColor3", "Element")
@@ -5092,7 +5141,12 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         SelectedPill.BackgroundColor3 = Theme.Background
         SelectedPill.ZIndex = 2
         SelectedPill.Parent = Header
-        Instance.new("UICorner", SelectedPill).CornerRadius = UDim.new(1, 0)
+        Instance.new("UICorner", SelectedPill).CornerRadius = UDim.new(0, 6)
+        local SPStroke = Instance.new("UIStroke", SelectedPill)
+        SPStroke.Color = Theme.Accent
+        SPStroke.Thickness = 1
+        SPStroke.Transparency = 0.55
+        BindAccent(SPStroke, "Color")
         BindTheme(SelectedPill, "BackgroundColor3", "Background")
 
         local SelectedLbl = Instance.new("TextLabel")
@@ -5316,7 +5370,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         DropFrame.BackgroundColor3 = Theme.Element
         DropFrame.ClipsDescendants = true
         DropFrame.Parent = Container
-        Instance.new("UICorner", DropFrame).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", DropFrame).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(mCfg.Name, DropFrame, "Dropdown")
         AttachTooltip(DropFrame, mCfg.Tooltip)
         BindTheme(DropFrame, "BackgroundColor3", "Element")
@@ -5355,7 +5409,12 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         SelectedPill.BackgroundColor3 = Theme.Background
         SelectedPill.ZIndex = 2
         SelectedPill.Parent = Header
-        Instance.new("UICorner", SelectedPill).CornerRadius = UDim.new(1, 0)
+        Instance.new("UICorner", SelectedPill).CornerRadius = UDim.new(0, 6)
+        local SPStroke = Instance.new("UIStroke", SelectedPill)
+        SPStroke.Color = Theme.Accent
+        SPStroke.Thickness = 1
+        SPStroke.Transparency = 0.55
+        BindAccent(SPStroke, "Color")
         BindTheme(SelectedPill, "BackgroundColor3", "Background")
 
         local SelectedLbl = Instance.new("TextLabel")
@@ -5549,7 +5608,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.AutomaticSize = Enum.AutomaticSize.Y
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(rCfg.Name or "RadioGroup", Card, "Card")
         BindTheme(Card, "BackgroundColor3", "Element")
 
@@ -5668,7 +5727,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.AutomaticSize = Enum.AutomaticSize.Y
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         RegisterSearchable((cCfg.Name or "Checklist") .. " " .. table.concat(Items, " "), Card, "Card")
         BindTheme(Card, "BackgroundColor3", "Element")
 
@@ -5790,7 +5849,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.Size = UDim2.new(1, 0, 0, 42)
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         RegisterSearchable((tCfg.Name or "Tags") .. " " .. table.concat(Tags, " "), Card, "Card")
         BindTheme(Card, "BackgroundColor3", "Element")
 
@@ -5849,7 +5908,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         FolderFrame.BackgroundColor3 = Theme.Element
         FolderFrame.ClipsDescendants = true
         FolderFrame.Parent = Container
-        Instance.new("UICorner", FolderFrame).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", FolderFrame).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(fCfg.Name or "Folder", FolderFrame, "Card")
         BindTheme(FolderFrame, "BackgroundColor3", "Element")
 
@@ -5939,7 +5998,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
             Tile.LayoutOrder = i
             Tile.BackgroundColor3 = Theme.Element
             Tile.Parent = Holder
-            Instance.new("UICorner", Tile).CornerRadius = UDim.new(0, 12)
+            Instance.new("UICorner", Tile).CornerRadius = UDim.new(0, 10)
             BindTheme(Tile, "BackgroundColor3", "Element")
 
             local Stroke = Instance.new("UIStroke", Tile)
@@ -5991,7 +6050,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.Size = UDim2.new(1, 0, 0, 56)
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         BindTheme(Card, "BackgroundColor3", "Element")
         RegisterSearchable((cCfg.LeftTitle or "Current") .. " " .. (cCfg.RightTitle or "Target"), Card, "Card")
 
@@ -6079,7 +6138,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.Size = UDim2.new(1, 0, 0, 130)
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         RegisterSearchable((tCfg.Name or "Data Table") .. " " .. table.concat(Headers, " "), Card, "Card")
         BindTheme(Card, "BackgroundColor3", "Element")
 
@@ -6163,7 +6222,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.AutomaticSize = Enum.AutomaticSize.Y
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         BindTheme(Card, "BackgroundColor3", "Element")
         RegisterSearchable(tlCfg.Name or "Changelog Timeline", Card, "Card")
 
@@ -6226,7 +6285,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.Size = UDim2.new(1, 0, 0, 74)
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         BindTheme(Card, "BackgroundColor3", "Element")
         RegisterSearchable((cCfg.Name or "Code Snippet") .. " " .. CodeStr, Card, "Card")
 
@@ -6298,7 +6357,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.Size = UDim2.new(1, 0, 0, 46)
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         BindTheme(Card, "BackgroundColor3", "Element")
         RegisterSearchable(tCfg.Name or "Event Timer Countdown", Card, "Card")
 
@@ -6370,7 +6429,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.Size = UDim2.new(1, 0, 0, h)
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         BindTheme(Card, "BackgroundColor3", "Element")
         RegisterSearchable(vCfg.Name or "3D Avatar Preview", Card, "Card")
 
@@ -6454,7 +6513,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.Size = UDim2.new(1, 0, 0, 128)
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         BindTheme(Card, "BackgroundColor3", "Element")
         RegisterSearchable(rCfg.Name or "Live Radar", Card, "Card")
 
@@ -6539,7 +6598,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Card.Size = UDim2.new(1, 0, 0, 145)
         Card.BackgroundColor3 = Theme.Element
         Card.Parent = Container
-        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
         BindTheme(Card, "BackgroundColor3", "Element")
         RegisterSearchable(eCfg.Name or "Object Explorer", Card, "Card")
 
@@ -6643,7 +6702,7 @@ local function CreateElementFactory(Container, Window, Cfg, TriggerHaptic, Write
         Box.Size = UDim2.new(1, 0, 0, h)
         Box.BackgroundColor3 = Theme.Element
         Box.Parent = Container
-        Instance.new("UICorner", Box).CornerRadius = UDim.new(0, 13)
+        Instance.new("UICorner", Box).CornerRadius = UDim.new(0, 10)
         RegisterSearchable(cCfg.Name or "Console", Box, "Card")
         BindTheme(Box, "BackgroundColor3", "Element")
 
@@ -7082,7 +7141,7 @@ function TryxzLib:CreateWindow(config)
     Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 18)
     BindTheme(Main, "BackgroundColor3", "Sidebar")
 
-    AttachParticleCanvas(Main, 14)
+    AttachParticleCanvas(Main, 26)
     AttachHoloGrid(Main)
 
     local MainStroke = Instance.new("UIStroke", Main)
@@ -7259,11 +7318,11 @@ function TryxzLib:CreateWindow(config)
     local TopDivider = Instance.new("Frame")
     TopDivider.Size = UDim2.new(1, 0, 0, 1)
     TopDivider.Position = UDim2.new(0, 0, 1, -1)
-    TopDivider.BackgroundColor3 = Theme.Divider
+    TopDivider.BackgroundColor3 = Color3.new(1, 1, 1)
     TopDivider.BorderSizePixel = 0
     TopDivider.ZIndex = 6
     TopDivider.Parent = Topbar
-    BindTheme(TopDivider, "BackgroundColor3", "Divider")
+    ApplyAccentGradient(TopDivider, 0, true)
 
     local hasWinIcon = Cfg.Icon ~= nil and tostring(Cfg.Icon) ~= ""
     if hasWinIcon then CreateIcon(Topbar, Cfg.Icon, 22, UDim2.new(0, 13, 0.5, -11), 6) end
@@ -7458,7 +7517,7 @@ function TryxzLib:CreateWindow(config)
         ProfileFrame.ClipsDescendants = true
         ProfileFrame.ZIndex = 5
         ProfileFrame.Parent = Sidebar
-        Instance.new("UICorner", ProfileFrame).CornerRadius = UDim.new(0, 14)
+        Instance.new("UICorner", ProfileFrame).CornerRadius = UDim.new(0, 10)
         BindTheme(ProfileFrame, "BackgroundColor3", "Element")
         AttachTooltip(ProfileFrame, "Tap to toggle Streamer Privacy Mode")
 
@@ -7531,7 +7590,7 @@ function TryxzLib:CreateWindow(config)
     PagesContainer.ClipsDescendants = true
     PagesContainer.ZIndex = 4
     PagesContainer.Parent = BodyContainer
-    Instance.new("UICorner", PagesContainer).CornerRadius = UDim.new(0, 14)
+    Instance.new("UICorner", PagesContainer).CornerRadius = UDim.new(0, 10)
     BindTheme(PagesContainer, "BackgroundColor3", "Background")
 
     local Window = {Tabs = {}, TabOrder = 0, Flags = {}, VisibilityRules = {}}
@@ -7552,12 +7611,14 @@ function TryxzLib:CreateWindow(config)
         SearchHolder.BackgroundColor3 = Theme.Element
         SearchHolder.ZIndex = 5
         SearchHolder.Parent = PagesContainer
-        Instance.new("UICorner", SearchHolder).CornerRadius = UDim.new(1, 0)
+        Instance.new("UICorner", SearchHolder).CornerRadius = UDim.new(0, 8)
         BindTheme(SearchHolder, "BackgroundColor3", "Element")
 
         local SStroke = Instance.new("UIStroke", SearchHolder)
-        SStroke.Color = Theme.Divider
+        SStroke.Color = Theme.Accent
         SStroke.Thickness = 1
+        SStroke.Transparency = 0.55
+        BindAccent(SStroke, "Color")
 
         CreateIcon(SearchHolder, "search", 13, UDim2.new(0, 10, 0.5, -6.5), 6, Theme.SubText)
 
@@ -7634,7 +7695,7 @@ function TryxzLib:CreateWindow(config)
     SettingsPage.AutomaticCanvasSize = Enum.AutomaticSize.Y
     SettingsPage.ZIndex = 10
     SettingsPage.Parent = PagesContainer
-    Instance.new("UICorner", SettingsPage).CornerRadius = UDim.new(0, 14)
+    Instance.new("UICorner", SettingsPage).CornerRadius = UDim.new(0, 10)
     BindTheme(SettingsPage, "BackgroundColor3", "Background")
 
     local SettingsPadding = Instance.new("UIPadding", SettingsPage)
@@ -7837,7 +7898,7 @@ function TryxzLib:CreateWindow(config)
     CTitle.Size = UDim2.new(1, -74, 0, 18)
     CTitle.Position = UDim2.new(0, 64, 0, 10)
     CTitle.BackgroundTransparency = 1
-    CTitle.Text = "TryxzLib v7.2 — Apex Neon HUD"
+    CTitle.Text = "TryxzLib v7.5 — Apex Ultimate"
     CTitle.TextColor3 = Theme.Text
     CTitle.Font = Enum.Font.GothamBold
     CTitle.TextSize = 12
